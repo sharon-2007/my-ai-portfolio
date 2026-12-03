@@ -16,11 +16,7 @@ INSTRUCTIONS / CONSTRAINTS:Use simple English.
 Explain every concept step by step.
 Explain technical words.
 Give real-life examples.
-Include the chemical equation.
-Include a labelled diagram.
-Highlight important points.
-Give revision notes and practice questions.
-FORMAT / AUDIENCE / TONE:Use headings and bullet points. Explain in beginner-friendly language with a friendly teaching tone.
+FORMAT / AUDIENCE / TONE: class 8 students
 ```
 
 ## Scores (1 to 5)
@@ -30,10 +26,10 @@ FORMAT / AUDIENCE / TONE:Use headings and bullet points. Explain in beginner-fri
 | ChatGPT | after |  5| 5|4  | 5 |
 | Gemini | before | 3 |  4| 4 |5 |
 | Gemini | after |  5| 4 | 5 |4 |
-| Claude | before |  |  |  |  |
-| Claude | after |  |  |  |  |
-| Copilot | before |  |  |  |  |
-| Copilot | after |  |  |  |  |
+| Claude | before | 4 | 4 |3  | 3 |
+| Claude | after |  5| 5 | 5 |  5|
+| Copilot | before | 3| 3 | 3 |  3|
+| Copilot | after | 4 |  4|  5|4  |
 
 ## Failure observed
 he weak prompt was not detailed.
