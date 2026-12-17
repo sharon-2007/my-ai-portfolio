@@ -7,20 +7,22 @@ The aim of this project is to develop an AI-based Phishing Email Detector using 
 It also provides confidence scores, warning signs, and safety recommendations to help users understand potential email threats.
 
 The main goal is to improve email security and create awareness about phishing attacks.
-## Test Results
+### Test Results
 
-The Phishing Email Detector was evaluated using a dataset containing 103 emails.
-
-### Evaluation Results
+The application was evaluated using 104 emails.
 
 | Metric | Result |
 |---|---:|
-| Total emails tested | 103 |
-| True Positive (TP) | 51 |
+| Total emails | 104 |
+| True Positive (TP) | 52 |
 | False Positive (FP) | 1 |
 | True Negative (TN) | 51 |
 | False Negative (FN) | 0 |
-| Accuracy | 99% |
+| Accuracy | 99.0% |
+| Precision | 98.1% |
+| Recall | 100.0% |
+
+The application correctly classified 103 out of 104 emails.
 
 ### Result Summary
 
