@@ -3,6 +3,7 @@ import json
 import math
 import re
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pandas as pd
 import streamlit as st
@@ -85,6 +86,35 @@ RULES = [
     ),
 ]
 
+
+def check_suspicious_url(url, sender):
+    """Check whether a URL has a suspicious structure or domain mismatch."""
+    try:
+        parsed = urlparse(url)
+        domain = (parsed.hostname or "").lower().rstrip(".")
+        sender_domain = (urlparse("//" + str(sender).split("@")[-1]).hostname or "").lower()
+
+        warnings = []
+
+        if parsed.scheme != "https":
+            warnings.append("Link does not use HTTPS")
+
+        if not domain:
+            warnings.append("Invalid or missing URL domain")
+        else:
+            if domain.startswith("xn--") or ".xn--" in domain:
+                warnings.append("URL contains an internationalized domain")
+
+            if domain.count(".") >= 3:
+                warnings.append("URL has many subdomains")
+
+            if sender_domain and domain != sender_domain:
+                warnings.append("Link domain differs from sender domain")
+
+        return warnings
+
+    except (ValueError, AttributeError):
+        return ["Invalid URL"]
 
 def find_warning_signs(email):
     """Return matched rule evidence and the combined heuristic risk score."""
