@@ -29,15 +29,46 @@ The Phishing Email Detector was evaluated using a dataset containing 103 emails.
 - The model achieved approximately 99% accuracy on the evaluation dataset.
 - The results show that the model performed well on this dataset.
 
-## Improvement and Re-testing
+### Improvement and Re-testing
 
-### Improvement
+**Improvement:**
 
-The project can be improved by adding better URL and domain checking to identify suspicious links in emails. This can help detect phishing emails more effectively.
+The initial version detected suspicious links but did not provide detailed URL validation. The application was improved by adding additional URL checks.
 
-### Re-testing
+The improved system can now:
+- Detect links that do not use HTTPS.
+- Identify invalid or missing URL domains.
+- Detect unusual internationalized domains.
+- Identify URLs with many subdomains.
+- Compare the link domain with the sender domain.
 
-After adding the improvement, the application should be tested again using both genuine and phishing emails. The new results should be compared with the previous test results to check whether the detection has improved.
+**Re-testing:**
+
+A sample phishing email (E104) was tested after the improvement.
+
+- Actual label: Phishing
+- Predicted label: Phishing
+- Detected warning: Suspicious or insecure link
+- Additional warning: Link does not use HTTPS
+
+The test was successful. The application correctly identified the phishing email and displayed the URL warning evidence.
+
+**Final evaluation on 104 emails:**
+- Accuracy: 99.0%
+- Precision: 98.1%
+- Recall: 100.0%
+
+- Actual label: Phishing
+- Predicted label: Phishing
+- Detected warning: Suspicious or insecure link
+- Additional warning: Link does not use HTTPS
+
+The test was successful. The application correctly identified the phishing email and displayed the URL warning evidence.
+
+**Final evaluation on 104 emails:**
+- Accuracy: 99.0%
+- Precision: 98.1%
+- Recall: 100.0%
 ## Responsible AI Checks
 
 1. **Privacy:** Avoid entering personal or sensitive information into the application.
