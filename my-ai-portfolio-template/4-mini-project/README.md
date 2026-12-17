@@ -80,3 +80,10 @@ The test was successful. The application correctly identified the phishing email
 ### Conclusion
 
 Responsible AI practices help make the Phishing Email Detector safer, more transparent, and more reliable for users.
+## Live Demo
+
+**Project:** Email Phishing Classifier
+
+**Live Application:** https://my-ai-portfolio-8g6kcxmjgjaucefusg2xud.streamlit.app/
+
+The application detects suspicious email warning signs, validates URLs, classifies emails as phishing or legitimate, and displays model evaluation metrics.
