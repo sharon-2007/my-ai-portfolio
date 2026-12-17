@@ -115,7 +115,36 @@ def check_suspicious_url(url, sender):
 
     except (ValueError, AttributeError):
         return ["Invalid URL"]
+def check_suspicious_url(url, sender):
+    try:
+        parsed = urlparse(url)
+        domain = (parsed.hostname or "").lower().rstrip(".")
 
+        sender_domain = ""
+        if "@" in str(sender):
+            sender_domain = str(sender).split("@")[-1].lower().strip()
+
+        warnings = []
+
+        if parsed.scheme != "https":
+            warnings.append("Link does not use HTTPS")
+
+        if not domain:
+            warnings.append("Invalid URL domain")
+        else:
+            if domain.startswith("xn--") or ".xn--" in domain:
+                warnings.append("URL contains an internationalized domain")
+
+            if domain.count(".") >= 3:
+                warnings.append("URL has many subdomains")
+
+            if sender_domain and domain != sender_domain:
+                warnings.append("Link domain differs from sender domain")
+
+        return warnings
+
+    except ValueError:
+        return ["Invalid URL"]
 def find_warning_signs(email):
     """Return matched rule evidence and the combined heuristic risk score."""
     searchable_fields = (
