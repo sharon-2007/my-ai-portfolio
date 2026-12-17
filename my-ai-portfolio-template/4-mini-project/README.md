@@ -83,6 +83,15 @@ The test was successful. The application correctly identified the phishing email
 
 Responsible AI practices help make the Phishing Email Detector safer, more transparent, and more reliable for users.
 ## Live Demo
+## Technologies Used
+
+- **Python** – Main programming language.
+- **Streamlit** – Web application interface.
+- **Pandas** – Reading and processing email datasets.
+- **Regular Expressions (Regex)** – Detecting suspicious words and links.
+- **URL Parsing** – Checking URL security and sender-domain mismatches.
+- **JSON** – Displaying detected phishing warning signs.
+- **CSV** – Storing email test data.
 
 **Project:** Email Phishing Classifier
 
