@@ -115,6 +115,7 @@ def check_suspicious_url(url, sender):
 
     except (ValueError, AttributeError):
         return ["Invalid URL"]
+
 def check_suspicious_url(url, sender):
     try:
         parsed = urlparse(url)
@@ -143,15 +144,19 @@ def check_suspicious_url(url, sender):
 
         return warnings
 
-    except ValueError:
+    except (ValueError, AttributeError):
         return ["Invalid URL"]
+
+
 def find_warning_signs(email):
     """Return matched rule evidence and the combined heuristic risk score."""
+
     searchable_fields = (
         ("sender", str(email["sender"])),
         ("subject", str(email["subject"])),
         ("body", str(email["body"])),
     )
+
     warning_signs = []
     risk_score = 0.0
 
@@ -159,15 +164,31 @@ def find_warning_signs(email):
         for field, text in searchable_fields:
             match = pattern.search(text)
             if match:
-                warning_signs.append(
-                    {
-                        "sign": sign,
-                        "field": field,
-                        "evidence": match.group(0),
-                    }
-                )
+                warning_signs.append({
+                    "sign": sign,
+                    "field": field,
+                    "evidence": match.group(0)
+                })
                 risk_score += weight
                 break
+
+    # Additional URL validation
+    urls = re.findall(
+        r"https?://[^\s\"'<>]+",
+        str(email["subject"]) + " " + str(email["body"]),
+        re.IGNORECASE
+    )
+
+    for url in urls:
+        url_warnings = check_suspicious_url(url, email["sender"])
+
+        for warning in url_warnings:
+            warning_signs.append({
+                "sign": warning,
+                "field": "body",
+                "evidence": url
+            })
+            risk_score += 1.0
 
     return warning_signs, risk_score
 
