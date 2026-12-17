@@ -1,100 +1,74 @@
-# Problem Statement
+# Email Phishing Classifier
 
-Phishing emails are fraudulent messages designed to steal personal information, passwords, banking details, and other sensitive data. Many users find it difficult to identify phishing emails because they may look similar to genuine emails.
+## Problem Statement
 
-The aim of this project is to develop an AI-based Phishing Email Detector using Python, Streamlit, and the Groq API. The application analyzes email content and identifies whether an email is legitimate or phishing.
+Phishing emails are fraudulent messages designed to steal personal information, passwords, banking details, and other sensitive data.
 
-It also provides confidence scores, warning signs, and safety recommendations to help users understand potential email threats.
+The aim of this project is to develop an Email Phishing Classifier using Python and Streamlit. The application analyzes email content, identifies suspicious warning signs, and classifies emails as Phishing or Legitimate.
 
-The main goal is to improve email security and create awareness about phishing attacks.
-### Test Results
+## Technologies Used
+
+- Python
+- Streamlit
+- Pandas
+- Regular Expressions (Regex)
+- URL Parsing
+- JSON
+- CSV
+
+## Test Results
 
 The application was evaluated using 104 emails.
 
 | Metric | Result |
 |---|---:|
 | Total emails | 104 |
-| True Positive (TP) | 52 |
-| False Positive (FP) | 1 |
-| True Negative (TN) | 51 |
-| False Negative (FN) | 0 |
+| True Positive | 52 |
+| False Positive | 1 |
+| True Negative | 51 |
+| False Negative | 0 |
 | Accuracy | 99.0% |
 | Precision | 98.1% |
 | Recall | 100.0% |
 
 The application correctly classified 103 out of 104 emails.
 
-### Result Summary
+## Improvement and Re-testing
 
-- Correct predictions: 102
-- Incorrect predictions: 1
-- The model achieved approximately 99% accuracy on the evaluation dataset.
-- The results show that the model performed well on this dataset.
+### Improvement
 
-### Improvement and Re-testing
+The initial version detected suspicious links but did not provide detailed URL validation.
 
-**Improvement:**
-
-The initial version detected suspicious links but did not provide detailed URL validation. The application was improved by adding additional URL checks.
-
-The improved system can now:
+The application was improved to:
 - Detect links that do not use HTTPS.
 - Identify invalid or missing URL domains.
-- Detect unusual internationalized domains.
+- Detect internationalized domains.
 - Identify URLs with many subdomains.
-- Compare the link domain with the sender domain.
+- Compare link domains with sender domains.
 
-**Re-testing:**
+### Re-testing
 
 A sample phishing email (E104) was tested after the improvement.
 
 - Actual label: Phishing
 - Predicted label: Phishing
-- Detected warning: Suspicious or insecure link
+- Warning: Suspicious or insecure link
 - Additional warning: Link does not use HTTPS
 
-The test was successful. The application correctly identified the phishing email and displayed the URL warning evidence.
+The test was successful.
 
-**Final evaluation on 104 emails:**
-- Accuracy: 99.0%
-- Precision: 98.1%
-- Recall: 100.0%
-
-- Actual label: Phishing
-- Predicted label: Phishing
-- Detected warning: Suspicious or insecure link
-- Additional warning: Link does not use HTTPS
-
-The test was successful. The application correctly identified the phishing email and displayed the URL warning evidence.
-
-**Final evaluation on 104 emails:**
-- Accuracy: 99.0%
-- Precision: 98.1%
-- Recall: 100.0%
 ## Responsible AI Checks
 
-1. **Privacy:** Avoid entering personal or sensitive information into the application.
-2. **Transparency:** The application displays warning signs to explain why an email may be suspicious.
-3. **Human Review:** Users should verify suspicious emails instead of depending completely on AI predictions.
-4. **Accuracy:** The model may sometimes produce false positives or false negatives.
-5. **Security:** The Groq API key should be stored securely using Streamlit Secrets and should not be uploaded to GitHub.
+1. **Privacy:** Avoid entering personal or sensitive information.
+2. **Transparency:** Display warning signs to explain suspicious emails.
+3. **Human Review:** Users should verify suspicious emails independently.
+4. **Accuracy:** The application may produce false positives or false negatives.
+5. **Security:** Never upload API keys or passwords to GitHub.
 
-### Conclusion
+## Conclusion
 
-Responsible AI practices help make the Phishing Email Detector safer, more transparent, and more reliable for users.
+The Email Phishing Classifier helps users identify suspicious emails through rule-based detection and URL validation. It provides warning signs and evaluation metrics to improve awareness of phishing threats.
+
 ## Live Demo
-## Technologies Used
 
-- **Python** – Main programming language.
-- **Streamlit** – Web application interface.
-- **Pandas** – Reading and processing email datasets.
-- **Regular Expressions (Regex)** – Detecting suspicious words and links.
-- **URL Parsing** – Checking URL security and sender-domain mismatches.
-- **JSON** – Displaying detected phishing warning signs.
-- **CSV** – Storing email test data.
-
-**Project:** Email Phishing Classifier
-
-**Live Application:** https://my-ai-portfolio-8g6kcxmjgjaucefusg2xud.streamlit.app/
-
-The application detects suspicious email warning signs, validates URLs, classifies emails as phishing or legitimate, and displays model evaluation metrics.
+[Open Email Phishing Classifier](https://my-ai-portfolio-8g6kcxmjgjaucefusg2xud.streamlit.app/)
